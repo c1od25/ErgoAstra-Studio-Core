@@ -28,6 +28,6 @@ If a write fails while the device remains connected, the editor attempts to rest
 
 ## Attribution
 
-Independent project. Thanks to [ZMK Studio](https://github.com/zmkfirmware/zmk-studio) and The ZMK Contributors. The `js/` extraction is distributed under [Apache-2.0](LICENSE-APACHE) with the upstream [NOTICE](NOTICE) preserved. Original documentation and packaging use [MIT](LICENSE). See [project credits](https://github.com/c1od25/ErgoAstra/blob/main/CREDITS.md).
+Independent project. Thanks to [ZMK Studio](https://github.com/zmkfirmware/zmk-studio) and The ZMK Contributors. The `js/` extraction is distributed under [Apache-2.0](LICENSE-APACHE) with the upstream [NOTICE](NOTICE) preserved. Original documentation and packaging use [MIT](LICENSE). See [project credits](https://github.com/c1od25/ErgoAstra/blob/main/doc/CREDITS.md).
 
 [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)

@@ -28,6 +28,6 @@ Studio+ 核心模块负责解析通信帧、校验物理布局、导入键图及
 
 ## 署名与许可
 
-本项目独立维护，感谢 [ZMK Studio](https://github.com/zmkfirmware/zmk-studio) 和 ZMK 贡献者。`js/` 目录采用 [Apache-2.0](LICENSE-APACHE) 许可，保留上游 [NOTICE](NOTICE) 声明。原创文档和打包配置采用 [MIT](LICENSE) 许可。详见[项目致谢](https://github.com/c1od25/ErgoAstra/blob/main/CREDITS.zh-CN.md)。
+本项目独立维护，感谢 [ZMK Studio](https://github.com/zmkfirmware/zmk-studio) 和 ZMK 贡献者。`js/` 目录采用 [Apache-2.0](LICENSE-APACHE) 许可，保留上游 [NOTICE](NOTICE) 声明。原创文档和打包配置采用 [MIT](LICENSE) 许可。详见[项目致谢](https://github.com/c1od25/ErgoAstra/blob/main/doc/CREDITS.zh-CN.md)。
 
 [贡献指南](CONTRIBUTING.zh-CN.md) · [安全政策](SECURITY.zh-CN.md)

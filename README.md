@@ -48,7 +48,7 @@ npm ci
 npm run dev
 ```
 
-Open http://127.0.0.1:4173/ or choose another port with `npm run dev -- --port 5174`. In desktop Chrome or Edge, connect a compatible USB receiver and check the serial port before granting access. Use only a trusted page: saving changes the device keymap. Some fonts may load from `fonts.gstatic.com`.
+Open http://127.0.0.1:4173/ or choose another port with `npm run dev -- --port 5174`. In desktop Chrome or Edge, connect a compatible 2.4 GHz USB dongle and check the serial port before granting access. Use only a trusted page: saving changes the device configuration. Some fonts may load from `fonts.gstatic.com`.
 
 Stop the dev server, then run `npm run build` and `npm run preview`. Serve all of `dist/` at the site root, including `licenses/`. Remote Web Serial requires HTTPS. Vite preview is for local checks only.
 
@@ -63,10 +63,12 @@ Run `./scripts/test.sh` or `npm test` at the repository root to test save confli
 
 ## Conflict detection and rollback
 
+This sequence applies to imported keymaps. Direct edits and wireless settings follow separate save paths in [app.js](js/app.js).
+
 ```mermaid
 sequenceDiagram
     participant S as Studio+
-    participant D as Receiver
+    participant D as Dongle
     S->>D: Read current keymap
     D-->>S: Current bindings
     alt Baseline changed

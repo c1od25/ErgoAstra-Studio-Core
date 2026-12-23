@@ -29,7 +29,7 @@ Studio+ 提供可视化键图编辑器、Web Serial 通信、布局校验、键�
 
 ### 绑定输出切换键
 
-选中目标键后，在左侧选择 **Output Selection**。可以让这个键在 2.4 GHz、USB 和蓝牙低功耗（BLE）之间循环切换，也可以让它直接切到指定模式。
+选中目标键后，在左侧选择 **Output Selection**。可以让这个键在 2.4 GHz、USB 和低功耗蓝牙（BLE）之间循环切换，也可以让它直接切到指定模式。
 
 ![Layer 1 上的输出选择弹窗，包含循环切换和三种指定输出选项](images/output-selection.jpeg)
 
@@ -48,7 +48,7 @@ npm ci
 npm run dev
 ```
 
-打开 http://127.0.0.1:4173/ 。如端口已占用，使用 `npm run dev -- --port 5174`。在支持 Web Serial 的桌面 Chrome 或 Edge 中连接兼容的 USB 接收器，核对串口后再授权。只使用可信页面，保存会更改设备键图。部分字体会请求 `fonts.gstatic.com`。
+打开 http://127.0.0.1:4173/ 。如端口已占用，使用 `npm run dev -- --port 5174`。在支持 Web Serial 的桌面 Chrome 或 Edge 中连接兼容的 2.4 GHz USB 接收器（Dongle），核对串口后再授权。只使用可信页面，保存可能更改设备键图或无线设置。部分字体会请求 `fonts.gstatic.com`。
 
 停止开发服务后运行 `npm run build` 和 `npm run preview`。部署时从站点根路径提供 `dist/` 的全部内容，保留 `licenses/`。远程访问 Web Serial 需要 HTTPS。Vite 预览仅供本机检查。
 
@@ -62,6 +62,8 @@ npm run dev
 - [键图保存](js/device-save.js)：检查编辑冲突并写入变更的键位绑定。
 
 ## 冲突检测与回滚
+
+下图仅描述导入键图后的保存流程。直接编辑键位和修改无线设置各有保存路径，见 [app.js](js/app.js)。
 
 ```mermaid
 sequenceDiagram

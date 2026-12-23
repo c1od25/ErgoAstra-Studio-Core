@@ -5,6 +5,7 @@
   "releaseDate": "2026.12.06",
   "type": "module",
   "scripts": {
+    "test": "node --test tests/save.test.js",
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1 --strictPort"

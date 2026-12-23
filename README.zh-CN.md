@@ -5,10 +5,6 @@
 > [!IMPORTANT]
 > 本项目文档在 AI 模型的辅助下编写，尚未完成人工修改与校对。内容可能存在错误或遗漏，请仔细甄别，并在操作前核实关键信息。后续将逐步完成人工修改与校对。
 
-用 `npm test` 测试保存冲突与回退。在仓库根目录运行 `./scripts/test.sh`，无需硬件。
-
-[主机测试](https://github.com/c1od25/ErgoAstra/blob/main/doc/TESTING.zh-CN.md) · [架构与依赖](https://github.com/c1od25/ErgoAstra/blob/main/doc/ARCHITECTURE.zh-CN.md) · [AI 辅助开发](https://github.com/c1od25/ErgoAstra/blob/main/doc/AI_DEVELOPMENT.zh-CN.md)
-
 > **射频性能：尚未验证射频性能是否符合预期。** 暂不对通信距离、时延、吞吐量或可靠性作出承诺。
 
 [项目主页](https://github.com/c1od25/ErgoAstra/blob/main/README.zh-CN.md) · [协议参考](https://github.com/zmkfirmware/zmk-studio-messages)
@@ -56,6 +52,8 @@ npm run dev
 
 停止开发服务后运行 `npm run build` 和 `npm run preview`。部署时从站点根路径提供 `dist/` 的全部内容，保留 `licenses/`。远程访问 Web Serial 需要 HTTPS。Vite 预览仅供本机检查。
 
+在仓库根目录运行 `./scripts/test.sh` 或 `npm test` 可测试保存冲突与回退，无需连接键盘。
+
 ## 模块组成
 
 - [帧解码器](js/studio-framing.js)：转义保留字节、拼接分段数据并丢弃超长帧。
@@ -65,9 +63,11 @@ npm run dev
 
 ## 冲突检测与回滚
 
-保存前，编辑器重新读取设备上的键位绑定，与编辑开始时的快照逐项比较。若其他会话已修改设备上的绑定，编辑器会在首次写入前中止保存，避免覆盖已有修改。
-
-写入过程中发生错误时，编辑器会在连接仍然有效的情况下，按写入顺序的逆序尝试恢复原有绑定。若设备断开连接，部分更改可能保留在设备上。
+| 导入键图时的情况 | [保存逻辑](js/device-save.js) |
+|---|---|
+| 回读结果与编辑前的快照不同 | 停止保存，不写入设备。 |
+| 快照一致 | 只写入有变化的键位，再保存。 |
+| 写入或保存失败 | 会话仍有效时，尝试按写入的逆序恢复已改键位。断连可能导致部分修改保留。 |
 
 ## 署名与许可
 

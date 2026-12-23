@@ -5,10 +5,6 @@
 > [!IMPORTANT]
 > This project’s documentation was written with AI assistance. Human editing and proofreading are still pending. The documentation may contain errors or omissions. Read it critically and verify key details before taking action. Human editors will revise and proofread the documents in stages.
 
-Test save conflicts and rollback with `npm test`. Run `./scripts/test.sh` at the repository root without hardware.
-
-[Host tests](https://github.com/c1od25/ErgoAstra/blob/main/doc/TESTING.md) · [Architecture and dependencies](https://github.com/c1od25/ErgoAstra/blob/main/doc/ARCHITECTURE.md) · [AI-assisted development](https://github.com/c1od25/ErgoAstra/blob/main/doc/AI_DEVELOPMENT.md)
-
 > **RF performance:** It has not been verified that radio performance meets the intended requirements. No claims are made about range, latency, throughput or reliability.
 
 [Project overview](https://github.com/c1od25/ErgoAstra) · [Protocol reference](https://github.com/zmkfirmware/zmk-studio-messages)
@@ -56,6 +52,8 @@ Open http://127.0.0.1:4173/ or choose another port with `npm run dev -- --port 5
 
 Stop the dev server, then run `npm run build` and `npm run preview`. Serve all of `dist/` at the site root, including `licenses/`. Remote Web Serial requires HTTPS. Vite preview is for local checks only.
 
+Run `./scripts/test.sh` or `npm test` at the repository root to test save conflicts and rollback without a keyboard.
+
 ## Modules
 
 - [Frame decoder](js/studio-framing.js): escape reserved bytes, reassemble split chunks and discard oversized frames.
@@ -65,9 +63,11 @@ Stop the dev server, then run `npm run build` and `npm run preview`. Serve all o
 
 ## Conflict detection and rollback
 
-Before saving, the editor reads the current bindings from the device and compares them with the snapshot taken at the start of the edit. If another session has changed the bindings, the editor stops before the first write.
-
-If a write fails while the device remains connected, the editor attempts to restore the previous bindings in reverse write order. A disconnect can leave some changes on the device.
+| Imported keymap | [Save logic](js/device-save.js) |
+|---|---|
+| Device differs from the original snapshot | Stop before writing. |
+| Snapshot matches | Write only changed bindings, then save. |
+| Write or save fails | While the session is active, try to restore successful writes in reverse order. A disconnect can leave partial changes. |
 
 ## Attribution
 

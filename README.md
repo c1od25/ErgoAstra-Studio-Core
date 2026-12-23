@@ -3,7 +3,7 @@
 **English** | [简体中文](README.zh-CN.md) · [Third-party licenses](https://github.com/c1od25/ErgoAstra/blob/main/doc/THIRD_PARTY_LICENSES.md)
 
 > [!IMPORTANT]
-> AI models wrote all current project documentation. Human editing and proofreading are still pending. The documentation may contain errors or omissions. Read it critically and verify key details before taking action. Human editors will revise and proofread the documents in stages.
+> This project’s documentation was written with AI assistance. Human editing and proofreading are still pending. The documentation may contain errors or omissions. Read it critically and verify key details before taking action. Human editors will revise and proofread the documents in stages.
 
 Test save conflicts and rollback with `npm test`. Run `./scripts/test.sh` at the repository root without hardware.
 
@@ -16,6 +16,32 @@ Test save conflicts and rollback with `npm test`. Run `./scripts/test.sh` at the
 ## Scope
 
 Studio+ includes the graphical editor, Web Serial client, layout validation, keymap import and saving. Browse About, Keys and Releases without a device. The public catalog is empty. Firmware images, desktop packaging and internal services are excluded.
+
+## Studio+ walkthrough
+
+### Edit a key
+
+Before editing, use **Export** in the upper right to back up the current keymap. Choose a layer on the left, select a position on the split keyboard above, then pick a key from the keyboard below. The legend distinguishes ordinary, selected and unsaved keys.
+
+![Studio+ editor showing the Layer 0 split layout, key picker and import and export controls](images/keymap-editor.jpeg)
+
+### Inspect a layout and key events
+
+This layout places an arrow cluster and Enter between the two halves. Switch between BASE, FN, WIN-LOCK and DIR on the left. The ShowKey panel at the lower right lists key presses and releases with timestamps and plots actions per minute (APM).
+
+![BASE layer with a separate arrow cluster and the ShowKey event list and APM graph](images/layout-showkey.jpeg)
+
+### Assign an output switch
+
+Select a key and choose **Output Selection** on the left. Assign the key to cycle through 2.4 GHz, USB and Bluetooth Low Energy (BLE), or to switch directly to one of those outputs.
+
+![Output Selection on Layer 1 with a cycle option and three direct output choices](images/output-selection.jpeg)
+
+### Adjust wireless settings
+
+Set the idle time before sleep and choose a 2.4 GHz report rate. The example shows a 300-second timeout and a target of 1000 Hz. Actual report rates require separate measurement.
+
+![Wireless settings with a 300-second timeout and 125, 250, 500 and 1000 Hz choices](images/wireless-settings.jpeg)
 
 ## Run locally
 

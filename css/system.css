@@ -1,0 +1,265 @@
+/* EA3 · ZMK Studio — visual system layer.
+ *
+ * Load order matters:
+ *   css/tokens.css  (roles, type, shape, motion)   →  this file (system slots)
+ *   →  css/app.css  (component recipes that consume the slots below)
+ *
+ * This file names the values tokens.css declared and adds the slots the
+ * component recipes are assembled from, so no recipe ever invents a value.
+ * Nothing here paints a component.
+ */
+
+/* ==========================================================================
+   1 · Colour
+   ========================================================================== */
+:root {
+
+  --sys-status-online: var(--studio-color-online);
+  --sys-status-offline: var(--studio-color-offline);
+  --sys-status-warning: var(--studio-color-warning);
+
+  /* Mix ratios are named by use so matching percentages can evolve separately. */
+  --sys-tint-note: 12%;          /* inline note background */
+  --sys-tint-hover: 8%;          /* row hover, non-button surfaces */
+  --sys-tint-scrim: 32%;         /* modal scrim over the shell */
+  --sys-tint-layer-index: 18%;
+  --sys-tint-key-shadow: 55%;
+  --sys-tint-snackbar-action: 12%;
+}
+
+/* ==========================================================================
+   2 · Space — paper grid (F = 8 px, half steps 4 and 12 as named exceptions)
+   ========================================================================== */
+:root {
+  --sys-F: var(--md-sys-spacing-space50);          /* 8 */
+  --sys-space-05: var(--md-sys-spacing-space25);   /*   4 */
+  --sys-space-1: var(--md-sys-spacing-space50);    /*   8 */
+  --sys-space-15: var(--md-sys-spacing-space75);   /*  12 */
+  --sys-space-2: var(--md-sys-spacing-space100);   /*  16 */
+  --sys-space-3: var(--md-sys-spacing-space150);   /*  24 */
+  --sys-space-4: var(--md-sys-spacing-space200);   /*  32 */
+  --sys-space-6: var(--md-sys-spacing-space300);   /*  48 */
+  --sys-space-8: var(--md-sys-spacing-space400);   /*  64 */
+  --sys-space-12: var(--md-sys-spacing-space600);  /*  96 */
+
+  --sys-gap-inline: var(--sys-space-1);
+  --sys-gap-stack: var(--sys-space-15);
+  --sys-pad-card: var(--sys-space-15);
+  --sys-pad-page: var(--studio-gutter);
+}
+
+/* ==========================================================================
+   3 · Density — the design file is a compact tool surface
+   ========================================================================== */
+:root {
+  --sys-row-min: var(--studio-row-h);        /* 40 px pills are the design's size */
+  --sys-row-hit: 48px;                    /* invisible pointer target floor */
+  --sys-list-gap: 2px;
+  --sys-control-h: var(--studio-row-h);
+  --sys-chip-h: 32px;
+  --sys-chip-h-sm: 24px;
+  --sys-icon-sm: 18px;                    /* toolbar glyphs are 17–18 px */
+  --sys-icon-md: 20px;                    /* dock glyphs are 20 px */
+  --sys-icon-lg: 24px;                    /* header glyphs are 24 px */
+  --sys-icon-xl: 32px;
+  --sys-icon-2xl: 44px;
+  --sys-icon-chevron: 11px;
+  --sys-font-100: 14px;                   /* minimum UI text size */
+  --sys-font-125: 14px;
+  --sys-font-150: 16px;
+}
+
+/* ==========================================================================
+   4 · Geometry
+   ========================================================================== */
+:root {
+  --sys-rule: 1px;
+  --sys-rule-drop: 2px;
+  --sys-radius-container: var(--md-sys-shape-corner-medium);   /* 12 px cards */
+  --sys-radius-control: var(--md-sys-shape-corner-full);       /* pills */
+  --sys-radius-inset: var(--md-sys-shape-corner-small);
+  --sys-radius-tight: var(--md-sys-shape-corner-extra-small);
+  --sys-radius-overlay: var(--md-sys-shape-corner-large);
+  --sys-radius-dialog: 24px;
+  --sys-radius-keycap: 5px;                                    /* 设计稿键帽圆角 ≈ 5 */
+  --sys-dot-dirty: 6px;
+  --sys-dot-status: 8px;
+  --sys-bar-thin: 8px;
+}
+
+/* ==========================================================================
+   5 · Elevation — tone first, shadow only for floating planes
+   ========================================================================== */
+:root {
+  --sys-elev-0: none;
+  --sys-elev-1: var(--md-sys-elevation-1);
+  --sys-elev-2: var(--md-sys-elevation-2);
+  --sys-elev-3: var(--md-sys-elevation-3);
+  --sys-scrim: color-mix(in srgb, var(--md-sys-color-scrim) var(--sys-tint-scrim), transparent);
+}
+
+/* ==========================================================================
+   6 · Motion
+   ========================================================================== */
+:root {
+  --sys-motion-state: var(--md-sys-motion-duration-short);
+  --sys-motion-overlay: var(--md-sys-motion-duration-medium);
+  --sys-motion-spatial: var(--md-sys-motion-duration-long);
+  --sys-motion-page: var(--md-sys-motion-duration-medium);
+  --sys-motion-connection: var(--md-sys-motion-duration-medium);
+  --sys-motion-icon-state: var(--md-sys-motion-duration-medium);
+  --sys-motion-menu-arrow: var(--md-sys-motion-duration-medium);
+  --sys-motion-spin: 1000ms;
+  --sys-motion-reduced: 1ms;
+
+  --sys-ease-standard: var(--md-sys-motion-easing-standard);
+  --sys-ease-page: cubic-bezier(0.2, 0.45, 0.35, 1);
+  --sys-ease-enter: var(--md-sys-motion-easing-emphasized-decelerate);
+  --sys-ease-exit: var(--md-sys-motion-easing-emphasized-accelerate);
+  --sys-ease-spring: var(--md-sys-motion-easing-spring);
+
+  --sys-focus-ring: 3px;
+  --sys-focus-offset: 2px;
+  --sys-focus-outset: calc(var(--sys-focus-ring) + var(--sys-focus-offset));
+  --sys-focus-inset: calc(-1 * var(--sys-focus-ring));
+}
+
+/* ==========================================================================
+   7 · Type roles
+   ========================================================================== */
+:root {
+  --sys-type-page-title: var(--md-sys-typescale-title-medium);
+  --sys-type-wordmark: var(--studio-weight-regular) 24px / 28px var(--md-sys-typescale-mono);
+  --sys-type-section: var(--md-sys-typescale-label-medium);
+  --sys-type-body: var(--md-sys-typescale-body-medium);
+  --sys-type-body-small: var(--md-sys-typescale-body-small);
+  --sys-type-label: var(--md-sys-typescale-label-medium);   /* 14 px control labels */
+  --sys-type-label-large: var(--md-sys-typescale-label-large);
+  --sys-type-code: var(--studio-weight-regular) 16px / 24px var(--md-sys-typescale-mono);
+  --sys-clamp-tooltip: 320px;
+  --sys-clamp-measure: 520px;
+  --sys-type-section-leading: 23px;
+  --sys-type-compact-leading: 19px;
+  --sys-type-dialog-tracking: -0.015em;
+}
+
+/* Component measurements keep their design meaning even when values match. */
+:root {
+  /* Desktop, sidebar, and canvas */
+  --sys-workspace-min-width: 1440px;
+  --sys-workspace-min-height: 560px;
+  --sys-sidebar-width: 180px;
+  --sys-sidebar-wordmark-gap: 10px;
+  --sys-wordmark-padding: 10px;
+  --sys-sidebar-group-min-height: 66px;
+  --sys-sidebar-layer-max-height: 33%;
+  --sys-sidebar-pill-height: 30px;
+  --sys-sidebar-mod-row-gap: 10px;
+  --sys-card-title-inset: 10px;
+  --sys-canvas-min-height: 220px;
+  --sys-canvas-height: 50dvh;
+  --sys-canvas-toolbar-height: 43px;
+  --sys-canvas-footer-height: var(--sys-space-6);
+  --sys-canvas-action-width: 104px;
+  --sys-canvas-layer-max-width: 25%;
+  --sys-canvas-zoom-width: 200px;
+  /* These clearances and floating panel offsets are read by JS in CSS px. */
+  --sys-canvas-fit-inset: var(--sys-space-2);
+  --sys-canvas-fit-layer-gap: 20px;
+  --sys-fit-icon-stroke: 1.8;
+  --sys-zoom-cursor-width: var(--sys-space-05);
+  --sys-zoom-track-gap: var(--sys-space-05);
+  --sys-zoom-track-radius: 2px;
+  --sys-zoom-fill-offset: calc(var(--sys-zoom-cursor-width) + 2 * var(--sys-zoom-track-gap));
+  --sys-zoom-fill-initial: 17%;
+  --sys-layer-pill-height: var(--sys-space-4);
+  --sys-layer-pill-min-width: 110px;
+  --sys-layer-index-min-width: 2ch;
+  --sys-legend-key-size: var(--sys-space-4);
+  /* Keycap treatment and authored ANSI reference geometry */
+  --sys-key-label-inset: 2px;
+  --sys-key-label-leading: 1.1;
+  --sys-key-label-color: var(--md-sys-color-surface);
+  --sys-key-disabled-opacity: 0.45;
+  --sys-key-hover-brightness: 0.92;
+  --sys-editor-min-height: 268px;
+  --sys-view-slide-gap: var(--sys-space-8);
+  --sys-ansi-grid-min-width: 720px;
+  --sys-ansi-grid-max-width: 1320px;
+  --sys-ansi-reference-width: 953.874466px;
+  --sys-ansi-reference-height: 289.544168px;
+  --sys-ansi-fit-ratio: 3.294;
+  --sys-ansi-label-size: clamp(10px, 1.5cqi, 12px);
+  /* ShowKey */
+  --sys-showkey-background: var(--md-sys-color-surface-container-low);
+  --sys-showkey-min-width: 280px;
+  --sys-showkey-max-width: 360px;
+  --sys-showkey-min-width-from-height: 75cqh;
+  --sys-showkey-apm-size: clamp(16px, 5.5cqw, 22px);
+  --sys-showkey-apm-leading: 1.2;
+  --sys-showkey-apm-min-width: 9ch;
+  --sys-showkey-speed-top: 10px;
+  --sys-showkey-speed-inset: 20px 10px;
+  --sys-showkey-chart-stroke: clamp(4px, 1.3cqw, 6px);
+  --sys-showkey-chart-opacity: 0.45;
+  --sys-showkey-chart-fill-opacity: 0.24;
+  --sys-showkey-row-min-height: 26px;
+  --sys-showkey-row-height: clamp(var(--sys-showkey-row-min-height), calc(8cqh - 0.5px), 44px);
+  --sys-showkey-row-gap: clamp(4px, calc(1.25cqh - .3px), 8px);
+  --sys-showkey-chip-inset: clamp(4px, 1.8cqh, 10px);
+  --sys-showkey-log-column-gap: clamp(4px, calc(2cqw - 1px), 8px);
+  --sys-showkey-log-padding: clamp(5px, calc(3cqw - 2.5px), 12px);
+  --sys-showkey-log-size: clamp(13px, 4.5cqw, 18px);
+  --sys-showkey-log-leading: 1.3;
+  --sys-showkey-log-chip-padding: clamp(4px, 1.7cqw, 8px);
+  --sys-showkey-diagnosis-row-height: 35px;
+  --sys-showkey-diagnosis-action-height: 23px;
+  --sys-showkey-diagnosis-chip-height: 27px;
+  --sys-showkey-diagnosis-chip-size: 20px;
+  /* Floating surfaces */
+  --sys-z-snackbar: 39;
+  --sys-z-modal: 40;
+  --sys-z-menu: 45;
+  --sys-z-submenu: 46;
+  --sys-z-tooltip: 60;
+  --sys-float-viewport-inset: var(--sys-space-1);
+  --sys-tooltip-padding: 6px 10px;
+  --sys-tooltip-gap: var(--sys-space-1);
+  --sys-tooltip-delay: 500ms;
+  --sys-snackbar-width: 240px;
+  --sys-snackbar-lifetime: 5000ms;
+  --sys-dialog-width: 500px;
+  --sys-dialog-header-inset: 6px;
+  --sys-dialog-background: var(--md-sys-color-surface-container-high);
+  --sys-dialog-action-viewport-floor: 480px;
+  --sys-dialog-enter-scale: 0.92;
+  --sys-menu-min-width: 200px;
+  --sys-menu-max-width: 360px;
+  --sys-menu-max-height: min(60vh, 480px);
+  --sys-menu-canvas-width: 240px;
+  --sys-menu-connection-width: 300px;
+  --sys-menu-submenu-width: 220px;
+  --sys-menu-anchor-gap: 6px;
+  --sys-menu-submenu-gap: var(--sys-space-05);
+  --sys-menu-row-block-padding: 10px;
+  --sys-menu-enter-scale: 0.96;
+  --sys-scrollbar-width: 10px;
+  --sys-scrollbar-thumb-border: 3px;
+  --sys-scroll-edge-depth: var(--sys-space-2); /* CSS px, also read by scrollEdgeFade() */
+  --sys-scroll-edge-near-opacity: 70%;
+  --sys-scroll-edge-near-stop: 30%;
+  --sys-scroll-edge-far-opacity: 20%;
+  --sys-scroll-edge-far-stop: 65%;
+  /* Parameter dialogs and About */
+  --sys-wireless-block-padding: 5px;
+  --sys-wireless-leading: 18px;
+  --sys-wireless-input-width: 90px;
+  --sys-wireless-input-min-width: 42px;
+  --sys-parameter-list-max-height: 28dvh;
+  --sys-parameter-choice-min-width: 180px;
+  --sys-about-intro-width: 60%;
+  --sys-release-width: 1120px;
+  --sys-release-sidebar: 280px;
+  --sys-release-file-columns: minmax(9ch, 1fr) minmax(11ch, 1fr) minmax(26ch, 4fr) 10ch auto;
+  --sys-about-column-gap: clamp(var(--sys-space-3), 3vw, var(--sys-space-8));
+}

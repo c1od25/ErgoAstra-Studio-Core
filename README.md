@@ -1,6 +1,6 @@
-# ErgoAstra · Studio+ core
+# ErgoAstra · Studio+ Web
 
-**English** | [简体中文](README.zh-CN.md)
+**English** | [简体中文](README.zh-CN.md) · [Third-party licenses](https://github.com/c1od25/ErgoAstra/blob/main/doc/THIRD_PARTY_LICENSES.md)
 
 > [!IMPORTANT]
 > AI models wrote all current project documentation. Human editing and proofreading are still pending. The documentation may contain errors or omissions. Read it critically and verify key details before taking action. Human editors will revise and proofread the documents in stages.
@@ -11,7 +11,20 @@
 
 ## Scope
 
-Studio+ Core decodes protocol frames, validates physical layouts, imports keymaps and saves key bindings. The browser state store requires `window`. This repository excludes the graphical editor, RPC transport, downloadable images, fonts and brand assets.
+Studio+ includes the graphical editor, Web Serial client, layout validation, keymap import and saving. Browse About, Keys and Releases without a device. The public catalog is empty. Firmware images, desktop packaging and internal services are excluded.
+
+## Run locally
+
+Use Node.js 22.12+ and npm. From the repository root:
+
+```sh
+npm ci
+npm run dev
+```
+
+Open http://127.0.0.1:4173/ or choose another port with `npm run dev -- --port 5174`. In desktop Chrome or Edge, connect a compatible USB receiver and check the serial port before granting access. Use only a trusted page: saving changes the device keymap. Some fonts may load from `fonts.gstatic.com`.
+
+Stop the dev server, then run `npm run build` and `npm run preview`. Serve all of `dist/` at the site root, including `licenses/`. Remote Web Serial requires HTTPS. Vite preview is for local checks only.
 
 ## Modules
 
@@ -28,6 +41,6 @@ If a write fails while the device remains connected, the editor attempts to rest
 
 ## Attribution
 
-Independent project. Thanks to [ZMK Studio](https://github.com/zmkfirmware/zmk-studio) and The ZMK Contributors. The `js/` extraction is distributed under [Apache-2.0](LICENSE-APACHE) with the upstream [NOTICE](NOTICE) preserved. Original documentation and packaging use [MIT](LICENSE). See [project credits](https://github.com/c1od25/ErgoAstra/blob/main/doc/CREDITS.md).
+The editor adapts [ZMK Studio](https://github.com/zmkfirmware/zmk-studio) under [Apache-2.0](LICENSE-APACHE) with [NOTICE](NOTICE). Original docs and packaging use [MIT](LICENSE). See [separate notices](public/licenses/ASSETS.md) for HID data, schemas, fonts and icons.
 
 [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env*
+public/firmware/*
+!public/firmware/releases.json
+*.uf2
+*.zip
+*.bin

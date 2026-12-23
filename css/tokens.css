@@ -1,0 +1,166 @@
+/* EA3 · ZMK Studio — design tokens.
+ *
+ * One scheme only. The values are copied verbatim from the FigCraft frame
+ * `01 按键 · keys`, so the DOM prototype and the design file cannot
+ * drift apart: a fill in the design is a role here, not a literal in app.css.
+ *
+ *   页面底面 #141218 · surface
+ *   卡片      #1D1B20 · surface-container-low
+ *   胶囊      #2B2930 · surface-container-high
+ *   文字      #CAC4D0 · on-surface-variant
+ *   主色      #D0BCFF / 文字 #381E72 · primary / on-primary
+ *
+ * Shared design values live here; component measurements and aliases live
+ * in system.css. Both component stylesheets consume those properties.
+ */
+@font-face {
+  font-family: "Cascadia Code";
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url('./fonts/CascadiaCode.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: "Cascadia Code";
+  font-style: italic;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url('./fonts/CascadiaCodeItalic.woff2') format('woff2');
+}
+
+:root {
+  color-scheme: dark;
+
+  /* --- primary: the purple straight from the design file --- */
+  --md-sys-color-primary: #d0bcff;
+  --md-sys-color-on-primary: #381e72;
+  --md-sys-color-primary-container: #4f378b;
+  --md-sys-color-on-primary-container: #eaddff;
+
+  /* --- secondary: desaturated purple, used for chips that are not actions --- */
+  --md-sys-color-secondary: #ccc2dc;
+  --md-sys-color-on-secondary: #332d41;
+  --md-sys-color-secondary-container: #4a4458;
+  --md-sys-color-on-secondary-container: #e8def8;
+
+  /* --- tertiary: layer keys (the legend's tertiary-container tone) --- */
+  --md-sys-color-tertiary: #efb8c8;
+  --md-sys-color-on-tertiary: #492532;
+  --md-sys-color-tertiary-container: #633b48;
+  --md-sys-color-on-tertiary-container: #ffd8e4;
+
+  /* --- error: destructive only, never decorative --- */
+  --md-sys-color-error: #f2b8b5;
+  --md-sys-color-on-error: #601410;
+  --md-sys-color-error-container: #8c1d18;
+  --md-sys-color-on-error-container: #f9dedc;
+
+  /* --- surface family: elevation is tone, not shadow --- */
+  --md-sys-color-surface: #141218;
+  --md-sys-color-on-surface: #e6e0e9;
+  --md-sys-color-surface-dim: #141218;
+  --md-sys-color-surface-bright: #3b383e;
+  --md-sys-color-surface-container-lowest: #0f0d13;
+  --md-sys-color-surface-container-low: #1d1b20;
+  --md-sys-color-surface-container: #211f26;
+  --md-sys-color-surface-container-high: #2b2930;
+  --md-sys-color-surface-container-highest: #36343b;
+  --md-sys-color-on-surface-variant: #cac4d0;
+  --md-sys-color-outline: #938f99;
+  --md-sys-color-outline-variant: #49454f;
+
+  /* --- inverse: snackbar / tooltip are the only inverted planes --- */
+  --md-sys-color-inverse-surface: #e6e0e9;
+  --md-sys-color-inverse-on-surface: #313033;
+  --md-sys-color-inverse-primary: #6750a4;
+  --md-sys-color-scrim: #000000;
+  --md-sys-color-shadow: #000000;
+
+  /* --- project accent and device status --- */
+  --studio-color-wordmark: #9747ff;
+  --studio-color-online: #8fd6a0;
+  --studio-color-offline: #938f99;
+  --studio-color-warning: #f0c674;
+
+  /* --- shape scale --- */
+  --md-sys-shape-corner-none: 0px;
+  --md-sys-shape-corner-extra-small: 4px;
+  --md-sys-shape-corner-small: 8px;
+  --md-sys-shape-corner-medium: 12px;
+  --md-sys-shape-corner-large: 16px;
+  --md-sys-shape-corner-large-increased: 20px;
+  --md-sys-shape-corner-extra-large: 28px;
+  --md-sys-shape-corner-extra-large-increased: 32px;
+  --md-sys-shape-corner-extra-extra-large: 48px;
+  --md-sys-shape-corner-full: 9999px;
+
+  /* --- UI type scale: 14 px supporting / 16 px body / 20 px title.
+   * Authored keyboard legends scale independently with their geometry. --- */
+  --md-sys-typescale-font: "Cascadia Code", "Noto Sans SC", ui-monospace, monospace;
+  --md-sys-typescale-mono: var(--md-sys-typescale-font);
+  --studio-weight-light: 300;
+  --studio-weight-regular: 400;
+  --studio-weight-medium: 500;
+  --studio-weight-semibold: 600;
+  --studio-weight-bold: 700;
+
+  --md-sys-typescale-display-large: var(--studio-weight-regular) 57px/64px var(--md-sys-typescale-font);
+  --md-sys-typescale-display-medium: var(--studio-weight-regular) 45px/52px var(--md-sys-typescale-font);
+  --md-sys-typescale-display-small: var(--studio-weight-regular) 36px/44px var(--md-sys-typescale-font);
+  --md-sys-typescale-headline-large: var(--studio-weight-semibold) 32px/40px var(--md-sys-typescale-font);
+  --md-sys-typescale-headline-medium: var(--studio-weight-regular) 28px/36px var(--md-sys-typescale-font);
+  --md-sys-typescale-headline-small: var(--studio-weight-medium) 24px/32px var(--md-sys-typescale-font);
+  --md-sys-typescale-title-large: var(--studio-weight-semibold) 20px/28px var(--md-sys-typescale-font);
+  --md-sys-typescale-title-medium: var(--md-sys-typescale-title-large);
+  --md-sys-typescale-title-small: var(--studio-weight-medium) 16px/24px var(--md-sys-typescale-font);
+  --md-sys-typescale-body-large: var(--studio-weight-regular) 16px/24px var(--md-sys-typescale-font);
+  --md-sys-typescale-body-medium: var(--md-sys-typescale-body-large);
+  --md-sys-typescale-body-small: var(--studio-weight-regular) 14px/22px var(--md-sys-typescale-font);
+  --md-sys-typescale-label-large: var(--studio-weight-medium) 14px/20px var(--md-sys-typescale-font);
+  --md-sys-typescale-label-medium: var(--md-sys-typescale-label-large);
+  --md-sys-typescale-label-small: var(--studio-weight-regular) 14px/20px var(--md-sys-typescale-font);
+
+  /* --- motion --- */
+  --md-sys-motion-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-easing-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --md-sys-motion-easing-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-easing-standard-decelerate: cubic-bezier(0, 0, 0, 1);
+  --md-sys-motion-easing-standard-accelerate: cubic-bezier(0.3, 0, 1, 1);
+  --md-sys-motion-easing-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --md-sys-motion-easing-spring-soft: cubic-bezier(0.38, 1.21, 0.22, 1);
+  --md-sys-motion-duration-short: 150ms;
+  --md-sys-motion-duration-medium: 250ms;
+  --md-sys-motion-duration-long: 400ms;
+  --md-sys-motion-duration-spatial: 500ms;
+
+  /* --- state layer opacities --- */
+  --md-sys-state-hover: 0.08;
+  --md-sys-state-focus: 0.10;
+  --md-sys-state-pressed: 0.12;
+  --md-sys-state-dragged: 0.16;
+  --studio-state-disabled: 0.38;
+
+  /* --- elevation: tone first; shadow only on floating planes --- */
+  --md-sys-elevation-1: 0 1px 2px 0 rgb(0 0 0 / 0.30);
+  --md-sys-elevation-2: 0 1px 3px 0 rgb(0 0 0 / 0.35);
+  --md-sys-elevation-3: 0 -2px 24px 0 rgb(0 0 0 / 0.45);
+
+  /* --- layout geometry taken from the design frame (1440 × 900):
+   *     outer padding 24 · column gap 12 · canvas card 450 · editor 390 --- */
+  --md-sys-spacing-space25: 4px;
+  --md-sys-spacing-space50: 8px;
+  --md-sys-spacing-space75: 12px;
+  --md-sys-spacing-space100: 16px;
+  --md-sys-spacing-space150: 24px;
+  --md-sys-spacing-space200: 32px;
+  --md-sys-spacing-space300: 48px;
+  --md-sys-spacing-space400: 64px;
+  --md-sys-spacing-space600: 96px;
+
+  --studio-gutter: 24px;        /* frame padding + column gap */
+  --studio-canvas-h: 450px;     /* 设计稿上半块高度 */
+  --studio-row-h: 40px;         /* pill / button height in the design */
+  --studio-pill-inset: 12px;    /* pill horizontal padding */
+}

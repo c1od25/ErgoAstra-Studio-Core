@@ -1,0 +1,689 @@
+/* EA3 Studio component styles. */
+
+/* ==========================================================================
+   SECTION 01 · Base & document
+   ========================================================================== */
+
+@import url('./tokens.css');
+@import url('./system.css');
+@import url('./icons.css');
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  font: var(--md-sys-typescale-body-medium);
+  -webkit-font-smoothing: antialiased;
+}
+
+body { overflow: hidden; }
+
+button {
+  font: inherit; color: inherit; background: none; border: 0; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+button[disabled] { cursor: default; }
+
+/* The design file has no visible focus ring, but keyboard users still need
+ * one; it only appears for :focus-visible so pointer clicks stay clean. */
+:focus-visible {
+  outline: var(--sys-focus-ring) solid var(--md-sys-color-primary);
+  outline-offset: var(--sys-focus-offset);
+}
+
+.noscript-message { padding: var(--sys-pad-page); }
+
+[hidden] { display: none !important; }
+/* ==========================================================================
+   SECTION 02 · Shell and cards
+   ========================================================================== */
+
+.stage {
+  position: relative;
+  height: 100vh;
+  padding: var(--sys-pad-page);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sys-space-15);
+  overflow: auto;
+}
+
+.card {
+  background: var(--md-sys-color-surface-container-low);
+  border-radius: var(--sys-radius-container);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* the canvas card is the fixed-height half of the design */
+.canvas-card {
+  flex: 0 0 auto;
+  height: var(--studio-canvas-h);
+  padding: var(--sys-space-2);
+}
+
+/* the editor card takes whatever vertical room is left; its board scales */
+.editor-card {
+  flex: 1 1 auto;
+  min-height: var(--sys-editor-min-height);
+  padding: var(--sys-space-15);
+  gap: var(--sys-space-15);
+  overflow: hidden;
+}
+
+/* Keep both pages full-sized while they move through one clipped viewport. */
+.editor-pages { position: relative; min-width: 0; min-height: 0; overflow: hidden; border-radius: var(--sys-radius-container); background: var(--md-sys-color-surface-container-low); }
+.editor-pages > .editor-card { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: transparent; }
+.editor-pages.view-slide > .editor-card { overflow: hidden; }
+.view-slide__content { display: flex; flex-direction: column; gap: inherit; flex: 1 1 0; min-height: 0; min-width: 0; }
+
+/* ==========================================================================
+   SECTION 04 · Controls — pills and round icon buttons
+   ========================================================================== */
+
+.pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sys-space-1);
+  height: var(--studio-row-h);
+  padding: 0 var(--studio-pill-inset);
+  border-radius: var(--sys-radius-control);
+  background: var(--md-sys-color-surface-container-high);
+  flex: 0 0 auto;
+  color: var(--md-sys-color-on-surface-variant);
+  font: var(--sys-type-label);
+  white-space: nowrap;
+  transition: background-color var(--sys-motion-state) linear,
+              color var(--sys-motion-state) linear;
+}
+.pill::before {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity var(--md-sys-motion-duration-short) linear;
+}
+.pill:hover::before { opacity: var(--md-sys-state-hover); }
+.pill:active::before { opacity: var(--md-sys-state-pressed); }
+.pill > * { position: relative; }
+.pill .mi { font-size: var(--sys-icon-sm); }
+.pill .pill__chevron { font-size: var(--sys-icon-chevron); }
+
+/* the affirmative pill keeps the design's 24 px side padding (保存) */
+.pill--primary {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  padding: 0 var(--sys-space-3);
+  font-weight: var(--studio-weight-medium);
+}
+.pill[aria-pressed="true"] {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+.pill:is(:disabled, [aria-disabled="true"]) { opacity: var(--studio-state-disabled); cursor: default; }
+.pill:is(:disabled, [aria-disabled="true"])::before { display: none; }
+.pill[aria-busy="true"] .mi,
+.iconbtn[aria-busy="true"] .mi[data-i="progress_activity"] {
+  animation: spin var(--sys-motion-spin) linear infinite;
+}
+
+.iconbtn {
+  position: relative;
+  width: var(--studio-row-h);
+  height: var(--studio-row-h);
+  flex: 0 0 var(--studio-row-h);
+  display: grid;
+  place-items: center;
+  border-radius: var(--sys-radius-control);
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface-variant);
+  transition: background-color var(--sys-motion-state) linear;
+}
+.iconbtn::before {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity var(--md-sys-motion-duration-short) linear;
+}
+.iconbtn:hover::before { opacity: var(--md-sys-state-hover); }
+.iconbtn:active::before { opacity: var(--md-sys-state-pressed); }
+.iconbtn .mi { position: relative; font-size: var(--sys-icon-lg); }
+.iconbtn[disabled] { opacity: var(--studio-state-disabled); }
+.iconbtn[disabled]::before { display: none; }
+/* the toolbar's fullscreen glyph is drawn inline (the icon subset has no
+ * fit_screen), so it needs one size rule of its own */
+.iconbtn .fiticon { width: var(--sys-icon-sm); height: var(--sys-icon-sm); stroke-width: var(--sys-fit-icon-stroke); }
+
+/* the layer switch is a two-part pill: index + name, then a chevron */
+.layerpill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sys-space-05);
+  height: var(--sys-layer-pill-height);
+  padding: 0 var(--sys-space-05) 0 var(--sys-space-15);
+  border-radius: var(--sys-radius-control);
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface-variant);
+  font: var(--sys-type-label);
+  transition: background-color var(--sys-motion-state) linear,
+              color var(--sys-motion-state) linear;
+}
+.layerpill:hover { background: var(--md-sys-color-surface-container-highest); }
+.layerpill[aria-current="true"] {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+.layerpill__idx {
+  min-width: var(--sys-space-2);
+  height: var(--sys-space-2);
+  display: grid;
+  place-items: center;
+  border-radius: var(--sys-radius-control);
+  background: color-mix(in srgb, currentColor var(--sys-tint-layer-index), transparent);
+  font: inherit;
+}
+.layerpill__name { min-width: var(--sys-control-h); }
+.layerpill__go { font-size: var(--sys-font-150); }
+.layerpill__dot {
+  width: var(--sys-dot-dirty); height: var(--sys-dot-dirty);
+  border-radius: 50%;
+  background: var(--md-sys-color-tertiary);
+}
+.layerpill[aria-current="true"] .layerpill__dot { background: var(--md-sys-color-on-primary); }
+
+.layerlist { display: flex; flex-direction: column; gap: var(--sys-space-1); }
+.layerlist .layerpill { align-self: flex-start; }
+
+/* ==========================================================================
+   SECTION 05 · Canvas card — toolbar, stage, legend, actions
+   ========================================================================== */
+
+.canvas-head {
+  display: flex;
+  align-items: center;
+  gap: var(--sys-space-2);
+  min-height: var(--studio-row-h);
+}
+
+/* the transport pill is the one centred object of the bar */
+.transport-slot {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+.transport {
+  max-width: 100%;
+}
+.transport__label { overflow: hidden; text-overflow: ellipsis; }
+
+.canvas-tools {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--sys-space-2);
+}
+
+/* ---------- zoom slider ----------
+ * Track 200 × 40, filled run in on-primary (the deep purple), cursor as a 4 px
+ * bar, remainder in primary. The visual is three flat runs, so it is drawn as
+ * three elements and the native range input is made invisible on top of them —
+ * the input still owns the pointer, keyboard and ARIA behaviour. */
+.zoom {
+  position: relative;
+  width: var(--sys-canvas-zoom-width);
+  height: var(--studio-row-h);
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--sys-space-15);
+  border-radius: var(--sys-radius-control);
+  background: var(--md-sys-color-surface-container-high);
+  cursor: pointer;
+}
+.zoom__rail {
+  position: relative;
+  flex: 1 1 auto;
+  height: var(--sys-icon-lg);
+  display: flex;
+  align-items: center;
+}
+.zoom__fill,
+.zoom__rest {
+  height: var(--sys-bar-thin);
+  border-radius: var(--sys-radius-control);
+}
+.zoom__fill {
+  flex: 0 0 auto;
+  width: var(--zoom-fill-width, var(--sys-zoom-fill-initial));
+  background: var(--md-sys-color-on-primary);
+  border-radius: var(--sys-radius-control) var(--sys-zoom-track-radius) var(--sys-zoom-track-radius) var(--sys-radius-control);
+}
+.zoom__cursor {
+  flex: 0 0 var(--sys-zoom-cursor-width);
+  width: var(--sys-zoom-cursor-width);
+  height: var(--sys-icon-lg);
+  border-radius: var(--sys-zoom-track-radius);
+  background: var(--md-sys-color-on-primary);
+}
+.zoom__rest {
+  flex: 1 1 auto;
+  background: var(--md-sys-color-primary);
+  border-radius: var(--sys-zoom-track-radius) var(--sys-radius-control) var(--sys-radius-control) var(--sys-zoom-track-radius);
+}
+.zoom__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.zoom:focus-within { outline: var(--sys-focus-ring) solid var(--md-sys-color-primary); outline-offset: var(--sys-focus-offset); }
+
+/* ---------- free canvas ----------
+ * The board keeps a fixed reference size; wheel zoom and drag panning are a
+ * CSS transform, so a re-render never loses the user's viewport. */
+.canvas-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  /* percentages against the flex item's definite height, so the stage can be
+   * "whatever is left" without the row growing past the card */
+  height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  /* one column while the dock floats, two when the card has room for it */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sys-space-2);
+  padding-top: var(--sys-space-2);
+}
+
+.canvas-stage {
+  position: relative;
+  grid-column: 1 / -1;
+  min-width: 0;
+  min-height: 0;
+  border-radius: var(--sys-radius-tight);
+  overflow: hidden;
+  touch-action: none;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.canvas-stage[data-panning="true"] { cursor: grabbing; }
+.canvas-stage > .board-host {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: visible;
+  padding: 0;
+}
+/* A persistent transform hint can cache the DOM keycaps as a low-resolution
+ * texture, which blurs when the user zooms in. Allow repainting at the new scale. */
+.canvas-stage .board { margin: 0; transform-origin: 0 0; }
+
+.canvas-foot {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--sys-space-2);
+}
+
+/* ---------- legend ---------- */
+.legend {
+  display: flex;
+  align-items: center;
+  gap: var(--sys-space-2);
+  height: 100%;
+  margin: 0;
+  padding: 0 var(--sys-space-15);
+  border-radius: var(--sys-radius-inset);
+  background: var(--md-sys-color-surface-container);
+  font: var(--sys-type-body);
+  color: var(--md-sys-color-on-surface-variant);
+  list-style: none;
+}
+.legend__item { display: flex; align-items: center; gap: var(--sys-space-1); white-space: nowrap; }
+.legend__keycap { position: relative; flex: none; width: var(--sys-legend-key-size); height: var(--sys-legend-key-size); }
+.canvas-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--sys-space-05);
+}
+.canvas-actions .pill--primary { margin-left: var(--sys-space-1); }
+
+/* ==========================================================================
+   SECTION 06 · Board — keycaps
+   ========================================================================== */
+
+.board { position: relative; flex: 0 0 auto; }
+
+.key {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: var(--sys-radius-keycap);
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface-variant);
+  border: 0;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+  transition: background-color var(--md-sys-motion-duration-short) linear,
+              color var(--md-sys-motion-duration-short) linear,
+              transform var(--md-sys-motion-duration-medium) var(--sys-ease-spring);
+}
+.key:hover { background: var(--md-sys-color-surface-container-highest); }
+.key:focus-visible { outline: var(--sys-rule-drop) solid var(--md-sys-color-primary); outline-offset: var(--sys-rule); }
+
+.key__label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sys-rule);
+  width: 100%;
+  max-height: 100%;
+  padding: var(--sys-key-label-inset);
+  font: var(--sys-type-label);
+  line-height: var(--sys-key-label-leading);
+  text-align: center;
+  white-space: normal;
+  overflow: hidden;
+}
+.key[data-long="true"] .key__label { font-size: var(--sys-font-100); }
+
+/* a key that is not defined on this layer stays readable but visibly inactive */
+.key[data-undefined="true"] { opacity: var(--sys-key-disabled-opacity); background: transparent; }
+.key[data-selected="true"] {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+.key[data-selected="true"] .key__label { font-weight: var(--studio-weight-bold); }
+.key[data-layer="true"] {
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+.key[data-layer="true"][data-selected="true"] {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+.key[data-modified="true"]::after {
+  content: "";
+  position: absolute;
+  top: var(--sys-space-05); right: var(--sys-space-05);
+  width: var(--sys-dot-dirty); height: var(--sys-dot-dirty);
+  border-radius: 50%;
+  background: var(--md-sys-color-tertiary);
+}
+.key[data-selected="true"][data-modified="true"]::after { background: var(--md-sys-color-on-primary); }
+
+/* ==========================================================================
+   SECTION 07 · ANSI editor card
+   ========================================================================== */
+
+.ansi-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-bottom: var(--sys-space-05);
+}
+
+/* The editor board is a 92 × 26 cell grid — the same model the design file
+ * uses for its ANSI component — so wide keys are cell spans, not widths. */
+.ansi-keyboard {
+  display: grid;
+  grid-template-columns: repeat(92, minmax(0, 1fr));
+  grid-template-rows: repeat(26, minmax(0, 1fr));
+  width: 100%;
+  min-width: var(--sys-ansi-grid-min-width);
+  max-width: var(--sys-ansi-grid-max-width);
+  aspect-ratio: 92 / 33;
+  gap: var(--sys-rule-drop);
+  container-type: inline-size;
+}
+
+.keyopt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border-radius: var(--sys-radius-keycap);
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  font: var(--sys-type-label);
+  box-shadow: inset 0 calc(-1 * var(--sys-rule-drop)) 0 color-mix(in srgb, var(--md-sys-color-scrim) var(--sys-tint-key-shadow), transparent);
+  transition: background-color var(--sys-motion-state) linear;
+}
+.keyopt:hover { background: var(--md-sys-color-surface-container-highest); }
+.keyopt .key__label { font-size: var(--sys-ansi-label-size); }
+
+/* ==========================================================================
+   SECTION 08 · Floating planes
+   tooltip · snackbar · scrim · sheet · dialog · menu. Shadow only here.
+   ========================================================================== */
+
+/* ---------- tooltip ---------- */
+
+.tooltip {
+  position: fixed;
+  top: 0; left: 0;
+  z-index: var(--sys-z-tooltip);
+  max-width: min(var(--sys-clamp-tooltip), calc(100vw - 2 * var(--sys-float-viewport-inset)));
+  padding: var(--sys-tooltip-padding);
+  border-radius: var(--sys-radius-tight);
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface);
+  font: var(--sys-type-body-small);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--md-sys-motion-duration-short) linear;
+  box-shadow: var(--sys-elev-2);
+}
+.tooltip[data-show="true"] { opacity: 1; }
+
+/* ---------- snackbar ---------- */
+
+.snackbars {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: min(var(--sys-snackbar-width), calc(100vw - 2 * var(--sys-space-3)));
+  transform: translate(-50%, -50%);
+  z-index: var(--sys-z-snackbar);
+  pointer-events: none;
+}
+.snackbar {
+  display: flex;
+  align-items: center;
+  gap: var(--sys-space-2);
+  overflow-wrap: anywhere;
+  padding: var(--sys-space-15) var(--sys-space-05) var(--sys-space-15) var(--sys-space-2);
+  border-radius: var(--sys-radius-tight);
+  background: var(--md-sys-color-inverse-surface);
+  color: var(--md-sys-color-inverse-on-surface);
+  font: var(--sys-type-body);
+  box-shadow: var(--sys-elev-3);
+  animation: snackbar-in var(--md-sys-motion-duration-medium) var(--sys-ease-enter);
+}
+.snackbar__text { flex: 1; }
+.snackbar__action {
+  height: var(--sys-chip-h);
+  padding: 0 var(--sys-space-15);
+  border-radius: var(--sys-radius-control);
+  color: var(--md-sys-color-inverse-primary);
+  font: var(--sys-type-label-large);
+  pointer-events: auto;
+}
+.snackbar__action:hover { background: color-mix(in srgb, var(--md-sys-color-inverse-primary) var(--sys-tint-snackbar-action), transparent); }
+@keyframes snackbar-in {
+  from { opacity: 0; transform: translateY(var(--sys-space-1)); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- scrim + surfaces ---------- */
+
+body[data-surface="open"] { overflow: hidden; }
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: var(--sys-z-modal);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--sys-scrim);
+  opacity: 0;
+  transition: opacity var(--sys-motion-overlay) linear;
+}
+.scrim[data-open="true"] { opacity: 1; }
+
+.surface__titles { display: flex; align-items: center; flex: 1; min-width: 0; gap: var(--sys-space-2); }
+
+
+/* ---------- dialog ---------- */
+
+.dialog {
+  width: min(var(--sys-dialog-width), calc(100vw - var(--sys-space-6)));
+  max-height: calc(100vh - var(--sys-space-12));
+  display: flex;
+  flex-direction: column;
+  padding: var(--sys-space-3);
+  gap: var(--sys-space-2);
+  background: var(--sys-dialog-background);
+  color: var(--md-sys-color-on-surface);
+  border-radius: var(--sys-radius-dialog);
+  box-shadow: var(--sys-elev-3);
+  transform: scale(var(--sys-dialog-enter-scale));
+  opacity: 0;
+  transition: transform var(--sys-motion-spatial) var(--sys-ease-spring),
+              opacity var(--sys-motion-overlay) linear;
+}
+.scrim[data-open="true"] .dialog { transform: none; opacity: 1; }
+.dialog:focus { outline: none; }
+.dialog__head { display: flex; align-items: center; gap: var(--sys-space-2); padding-inline: var(--sys-dialog-header-inset); }
+.dialog__title { margin: 0; flex: 1; color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-headline-small); font-weight: var(--studio-weight-regular); }
+.dialog--compact-title .dialog__title { line-height: var(--sys-space-3); }
+.dialog__close {
+  /* Keep the glyph aligned to the title row while using the shared button size. */
+  margin: calc((var(--sys-icon-lg) - var(--studio-row-h)) / 2);
+  padding: 0;
+  background: transparent;
+}
+.dialog__body-wrap { overflow: auto; }
+.dialog__content { display: flex; flex-direction: column; gap: var(--sys-space-2); }
+.dialog__icon { flex-shrink: 0; font-size: var(--sys-icon-lg); color: var(--md-sys-color-on-surface-variant); }
+.dialog__text { margin: 0; font: var(--sys-type-body); color: var(--md-sys-color-on-surface-variant); white-space: pre-line; }
+.dialog__copy { padding-inline-start: var(--sys-space-2); }
+.dialog > .surface__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--sys-space-15); margin-top: clamp(0px, calc(100dvh - var(--sys-dialog-action-viewport-floor)), var(--sys-space-4)); }
+.dialog > .surface__actions .pill { padding-inline: var(--sys-space-3); }
+.dialog__cancel { background: var(--md-sys-color-surface-container-highest); }
+.dialog__destructive { background: var(--md-sys-color-error-container); color: var(--md-sys-color-on-error-container); }
+
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sys-space-1);
+  padding: var(--sys-space-1) var(--sys-space-15);
+  border-radius: var(--sys-radius-inset);
+  background: color-mix(in srgb, var(--md-sys-color-secondary) var(--sys-tint-note), transparent);
+  color: var(--md-sys-color-on-surface-variant);
+  font: var(--sys-type-body-small);
+}
+.note__icon { font-size: var(--sys-icon-sm); }
+
+/* ---------- custom menus ----------
+ * A menu is a positioned panel, not a modal: the page behind stays live so a
+ * click elsewhere simply closes it. */
+.menu-panel {
+  position: fixed;
+  z-index: var(--sys-z-menu);
+  min-width: var(--sys-menu-min-width);
+  max-width: var(--sys-menu-max-width);
+  max-height: var(--sys-menu-max-height);
+  overflow: auto;
+  padding: var(--sys-space-05);
+  border-radius: var(--sys-radius-container);
+  background: var(--md-sys-color-surface-container);
+  box-shadow: var(--sys-elev-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sys-list-gap);
+  transform-origin: top;
+  animation: menu-in var(--sys-motion-state) var(--sys-ease-enter);
+}
+@keyframes menu-in {
+  from { opacity: 0; transform: scale(var(--sys-menu-enter-scale)); }
+  to { opacity: 1; transform: none; }
+}
+.menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--sys-space-15);
+  width: 100%;
+  min-height: var(--studio-row-h);
+  padding: 0 var(--sys-space-15);
+  border-radius: var(--sys-radius-inset);
+  color: var(--md-sys-color-on-surface);
+  font: var(--sys-type-label);
+  text-align: left;
+}
+.menu__item:hover, .menu__item:focus-visible { background: var(--md-sys-color-surface-container-high); }
+.menu__item:focus-visible { outline-offset: var(--sys-focus-inset); }
+.menu__item[disabled] { opacity: var(--studio-state-disabled); }
+.menu__item .mi { color: var(--md-sys-color-on-surface-variant); font-size: var(--sys-icon-md); }
+.menu__item[aria-checked="true"] .mi { color: var(--md-sys-color-primary); }
+.menu__text { display: flex; flex-direction: column; min-width: 0; }
+.menu__label { font: var(--sys-type-label); }
+.menu__sub { font: var(--sys-type-body-small); color: var(--md-sys-color-on-surface-variant); }
+.menu__sep { height: var(--sys-rule); margin: var(--sys-space-05) var(--sys-space-1); background: var(--md-sys-color-outline-variant); }
+.menu__head {
+  padding: var(--sys-space-1) var(--sys-space-15) var(--sys-space-05);
+  font: var(--sys-type-body-small);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* ==========================================================================
+   SECTION 09 · Responsive
+   ========================================================================== */
+
+* { scrollbar-width: thin; scrollbar-color: var(--md-sys-color-outline-variant) transparent; }
+::-webkit-scrollbar { width: var(--sys-scrollbar-width); height: var(--sys-scrollbar-width); }
+::-webkit-scrollbar-thumb {
+  background: var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-full);
+  border: var(--sys-scrollbar-thumb-border) solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-track { background: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: var(--sys-motion-reduced) !important;
+    animation-duration: var(--sys-motion-reduced) !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }

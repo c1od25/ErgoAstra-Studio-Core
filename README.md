@@ -63,6 +63,25 @@ Run `./scripts/test.sh` or `npm test` at the repository root to test save confli
 
 ## Conflict detection and rollback
 
+```mermaid
+sequenceDiagram
+    participant S as Studio+
+    participant D as Receiver
+    S->>D: Read current keymap
+    D-->>S: Current bindings
+    alt Baseline changed
+        S->>S: Report conflict without writing
+    else Baseline matches
+        S->>D: Write changed bindings only
+        opt All writes succeeded
+            S->>D: Save
+        end
+        opt Write or save failed while connected
+            S->>D: Try restoring prior bindings in reverse order
+        end
+    end
+```
+
 | Imported keymap | [Save logic](js/device-save.js) |
 |---|---|
 | Device differs from the original snapshot | Stop before writing. |

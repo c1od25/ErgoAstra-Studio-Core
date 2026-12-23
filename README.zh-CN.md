@@ -63,6 +63,25 @@ npm run dev
 
 ## 冲突检测与回滚
 
+```mermaid
+sequenceDiagram
+    participant S as Studio+
+    participant D as 接收器
+    S->>D: 回读当前键图
+    D-->>S: 当前键位绑定
+    alt 与编辑前的快照不符
+        S->>S: 报告冲突，停止写入
+    else 快照一致
+        S->>D: 只写入变化的键位
+        opt 全部写入成功
+            S->>D: 保存
+        end
+        opt 写入或保存失败且会话仍有效
+            S->>D: 尝试逆序恢复已写入的键位
+        end
+    end
+```
+
 | 导入键图时的情况 | [保存逻辑](js/device-save.js) |
 |---|---|
 | 回读结果与编辑前的快照不同 | 停止保存，不写入设备。 |

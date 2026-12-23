@@ -9,16 +9,22 @@
 
 [Project overview](https://github.com/c1od25/ErgoAstra) · [Protocol reference](https://github.com/zmkfirmware/zmk-studio-messages)
 
-Suppose you import a keymap, then another session changes the keyboard. Should Save overwrite that change? The editor reads the device again, compares the binding values with the original snapshot and rejects stale drafts before the first write.
+## Scope
 
-## Source guide
+Studio+ Core decodes protocol frames, validates physical layouts, imports keymaps and saves key bindings. The browser state store requires `window`. This repository excludes the graphical editor, RPC transport, downloadable images, fonts and brand assets.
+
+## Modules
 
 - [Frame decoder](js/studio-framing.js): escape reserved bytes, reassemble split chunks and discard oversized frames.
 - [Physical layout](js/physical-layout.js): validate geometry before drawing.
 - [Keymap import](js/keymap-json.js): compare bindings and resolve [behavior parameters](js/behavior-parameters.js).
-- [Save path](js/device-save.js): compare live state, apply changed bindings and attempt rollback in reverse order while connected. Recovery can fail if the device disappears.
+- [Keymap storage](js/device-save.js): detect conflicting edits and write only the bindings that changed.
 
-This is a standalone extraction of editor logic. The browser store expects `window`. The visual editor, RPC transport, downloadable images, fonts and brand assets are outside this distribution.
+## Conflict detection and rollback
+
+Before saving, the editor reads the current bindings from the device and compares them with the snapshot taken at the start of the edit. If another session has changed the bindings, the editor stops before the first write.
+
+If a write fails while the device remains connected, the editor attempts to restore the previous bindings in reverse write order. A disconnect can leave some changes on the device.
 
 ## Attribution
 
